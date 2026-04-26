@@ -5,10 +5,13 @@ import 'theme/app_theme.dart';
 import 'screens/auth/auth_screen.dart';
 import 'screens/home/home_screen.dart';
 
+// Beta flag: skip auth and go straight to HomeScreen with mock data
+const bool kBetaSkipAuth = true;
+
 void main() {
   runApp(
     ChangeNotifierProvider(
-      create: (_) => AppProvider(),
+      create: (_) => AppProvider(skipAuth: kBetaSkipAuth),
       child: const KittyPrestamosApp(),
     ),
   );

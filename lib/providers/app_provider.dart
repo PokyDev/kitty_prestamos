@@ -5,11 +5,15 @@ import '../models/borrower.dart';
 import '../models/app_settings.dart';
 
 class AppProvider extends ChangeNotifier {
-  bool _isAuthenticated = false;
+  bool _isAuthenticated;
   AppUser? _user;
   ThemeMode _themeMode = ThemeMode.light;
   AppSettings _settings = const AppSettings();
   List<Loan> _loans = _buildMockLoans();
+
+  AppProvider({bool skipAuth = false})
+      : _isAuthenticated = skipAuth,
+        _user = skipAuth ? const AppUser(username: 'Beta', email: 'beta@kittyprestamos.com') : null;
 
   bool get isAuthenticated => _isAuthenticated;
   AppUser? get user => _user;
